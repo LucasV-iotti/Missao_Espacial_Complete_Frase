@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Missão Espacial (Tema Claro): Complete a Frase</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="stars"></div>
+  <div id="twinkle"></div>
+
+  <!-- Camada de decoração espacial (fundo) -->
+  <div class="space-decor" aria-hidden="true">
+    <div class="planet planet-blue"></div>
+    <div class="planet planet-purple"></div>
+    <div class="moon"><div class="satellite"></div></div>
+    <div class="comet c1"></div>
+    <div class="comet c2"></div>
+    <div class="comet c3"></div>
+  </div>
+
+  <main class="container">
+    <!-- TELA 1: Início / Regras -->
+    <section id="screen-start" class="screen active">
+      <header class="header">
+        <h1>🚀 Missão Espacial: Complete a Frase</h1>
+        <p class="subtitle">Arraste as palavras corretas para preencher as lacunas e avance pelas galáxias do conhecimento!</p>
+      </header>
+
+      <article class="card rules">
+        <h2>🛰️ Regras da Missão</h2>
+        <ul>
+          <li>Você tem <strong>3 vidas</strong>. Cada resposta errada consome <strong>1 vida</strong>.</li>
+          <li>São <strong>4 fases</strong>. Cada fase vale <strong>100 pontos</strong>.</li>
+          <li>Arraste e solte as <strong>opções</strong> nas <strong>lacunas</strong>. Em dispositivos móveis, você também pode <strong>tocar</strong> nas opções.</li>
+          <li>Preencha todas as lacunas e clique em <em>Verificar</em> para validar.</li>
+          <li>Quando as vidas acabarem, a missão termina. Complete todas as fases para ver o seu resultado final.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2>👩‍🚀 Identificação do Piloto</h2>
+        <form id="start-form" autocomplete="on">
+          <div class="form-row">
+            <label for="playerName">Nome</label>
+            <input type="text" id="playerName" name="playerName" placeholder="Seu nome completo" required />
+          </div>
+          <div class="form-row">
+            <label for="playerCPF">CPF</label>
+            <input type="text" id="playerCPF" name="playerCPF" placeholder="000.000.000-00" inputmode="numeric" required />
+            <small class="hint">Será validado antes de iniciar a missão.</small>
+          </div>
+          <button type="submit" class="btn primary">Iniciar Missão</button>
+          <p id="start-error" class="error" aria-live="polite"></p>
+        </form>
+      </article>
+    </section>
+
+    <!-- TELA 2: Jogo -->
+    <section id="screen-game" class="screen">
+      <header class="hud">
+        <div class="hud-left">
+          <span id="hud-player">👩‍🚀 Piloto: -</span>
+          <span id="hud-cpf">🆔 CPF: -</span>
+        </div>
+        <div class="hud-right">
+          <span id="hud-level">Fase 1/4</span>
+          <span id="hud-score">Pontos: 0</span>
+          <span id="hud-lives" class="lives" title="Vidas">❤️❤️❤️</span>
+        </div>
+      </header>
+
+      <article class="card stage">
+        <h2 id="stage-title">🌌 Fase</h2>
+        <p id="stage-instruction" class="instruction">Arraste as opções até as lacunas:</p>
+
+        <div id="sentence" class="sentence" aria-live="polite"></div>
+
+        <div class="bank-wrap">
+          <h3 class="bank-title">Opções</h3>
+          <div id="options-bank" class="options" aria-label="Banco de opções"></div>
+        </div>
+
+        <div class="actions">
+          <button id="btn-clear" class="btn ghost" type="button">Limpar Lacunas</button>
+          <button id="btn-check" class="btn primary" type="button">Verificar</button>
+        </div>
+
+        <p id="feedback" class="feedback" aria-live="polite"></p>
+
+        <footer class="progress">
+          <div class="bar"><div id="progress-bar" class="bar-fill" style="width:0%"></div></div>
+        </footer>
+      </article>
+    </section>
+
+    <!-- TELA 3: Resultado -->
+    <section id="screen-end" class="screen">
+      <article class="card result">
+        <h2>🏁 Missão Concluída</h2>
+        <p id="summary-player">Piloto: - | CPF: -</p>
+        <p id="summary-score">Pontuação final: 0</p>
+        <div id="answers-review" class="review"></div>
+        <div class="actions">
+          <button id="btn-restart" class="btn primary">Jogar Novamente</button>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Temática: Espaço Sideral (claro) • Desenvolvido para treinamento</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

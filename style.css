@@ -1,0 +1,72 @@
+/* ===== Tema Claro — Espaço Sideral ===== */
+:root{ --bg:#eaf4ff; --bg2:#f7fbff; --card:#ffffffee; --text:#1b2559; --muted:#495a88; --primary:#0ea5e9; --primary-2:#60a5fa; --accent:#7c3aed; --danger:#e11d48; --success:#16a34a; --warning:#b45309; --border:#c9d7ff; }
+*{box-sizing:border-box}
+html,body{height:100%}
+body{ margin:0; font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; color:var(--text); background: radial-gradient(1200px 800px at 70% -10%, #dbeafe, transparent), radial-gradient(900px 600px at -10% 20%, #e0e7ff, transparent), var(--bg2); overflow-x:hidden; }
+#stars, #twinkle{ position:fixed; inset:0; pointer-events:none; z-index:-2; background-image: radial-gradient(2px 2px at 20% 30%, #8da4f84d, transparent), radial-gradient(1.5px 1.5px at 70% 80%, #60a5fa66, transparent), radial-gradient(1.2px 1.2px at 40% 60%, #a78bfa55, transparent), radial-gradient(1px 1px at 80% 20%, #93c5fd66, transparent); background-repeat: repeat; }
+#twinkle{ animation: twinkle 4s infinite ease-in-out alternate; opacity:.8 }
+@keyframes twinkle{ from{ filter:brightness(1)} to{ filter:brightness(1.3)} }
+.container{ max-width:1000px; margin: 32px auto; padding: 16px; }
+.screen{ display:none }
+.screen.active{ display:block }
+.header{ text-align:center; margin-bottom:16px }
+.subtitle{ color:var(--muted) }
+.footer{ text-align:center; color:var(--muted); padding:24px 8px; font-size:.9rem }
+.card{ background: var(--card); backdrop-filter: blur(6px); border:1px solid var(--border); border-radius:16px; padding:20px; box-shadow: 0 12px 40px #7aa2ff33; }
+.card h2{ margin-top:0 }
+.rules ul{ line-height:1.6 }
+.form-row{ display:flex; flex-direction:column; gap:6px; margin: 10px 0 }
+label{ font-size:.95rem; color:var(--muted) }
+input[type="text"]{ padding:12px 14px; border-radius:10px; border:1px solid var(--border); background:#f8fbff; color:var(--text); outline:none; transition:.2s; }
+input[type="text"]:focus{ border-color: var(--primary); box-shadow: 0 0 0 4px #38bdf822 }
+.hint{ color:var(--muted) }
+.error{ color:var(--danger); min-height:1.2em }
+.hud{ display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:12px }
+.hud-left, .hud-right{ display:flex; gap:12px; align-items:center; flex-wrap:wrap }
+.lives{ letter-spacing:3px }
+.instruction{ color:var(--muted); margin-top:-8px }
+.sentence{ min-height:110px; padding:16px; border:1px dashed var(--border); border-radius:12px; background: #f2f7ff; display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
+.blank{ min-width:120px; min-height:42px; padding:6px 10px; border:2px dashed #7aa2ff; border-radius:10px; display:inline-flex; align-items:center; justify-content:center; gap:6px; flex:0 0 auto; background:#ffffff; }
+.blank.filled{ border-style:solid; border-color:var(--primary); background:#e6f0ff }
+.token{ user-select:none; -webkit-user-drag:element; cursor:grab; display:inline-flex; align-items:center; justify-content:center; padding:10px 14px; border-radius:12px; border:1px solid var(--border); background:linear-gradient(180deg, #ffffff, #eef4ff); color:#0f1a3a; font-weight:700; box-shadow: 0 6px 14px #7aa2ff33; transition: transform .1s ease, box-shadow .2s ease; }
+.token:hover{ box-shadow: 0 8px 18px #7aa2ff55 }
+.token:active{ cursor:grabbing; transform: scale(.98) }
+.bank-wrap{ margin-top:16px }
+.bank-title{ margin: 0 0 8px 0; color:var(--muted) }
+.options{ display:flex; flex-wrap:wrap; gap:10px; min-height:54px }
+.actions{ display:flex; gap:10px; justify-content:flex-end; margin-top:14px }
+.btn{ padding:10px 14px; border-radius:10px; border:1px solid transparent; font-weight:700; cursor:pointer }
+.btn.primary{ background: linear-gradient(180deg, #38bdf8, #60a5fa); color:#08243a; border-color:#60a5fa }
+.btn.ghost{ background: #ffffff; color: #0b3a64; border-color: var(--border) }
+.btn[disabled]{ opacity:.6; cursor:not-allowed }
+.feedback{ min-height:1.2em; margin-top:6px }
+.feedback.ok{ color:var(--success) }
+.feedback.err{ color:var(--danger) }
+.progress{ margin-top:14px }
+.bar{ height:10px; background:#e5ecff; border-radius:999px; overflow:hidden; border:1px solid var(--border) }
+.bar-fill{ height:100%; background: linear-gradient(90deg, #60a5fa, #38bdf8); width:0; transition: width .4s ease }
+.review{ display:grid; gap:12px; margin-top:10px }
+.review .item{ background:#ffffff; border:1px solid var(--border); border-radius:12px; padding:12px }
+.review .item.correct{ border-color:#22c55e }
+.review .item.wrong{ border-color:#fb7185 }
+.review .item h4{ margin: 0 0 6px 0 }
+@media (max-width:600px){ .hud{ flex-direction:column; align-items:flex-start } .sentence{ font-size: 1.05rem } .blank{ min-width: 100px } }
+/* ===== Decoração Espacial ===== */
+.space-decor{ position: fixed; inset: 0; pointer-events: none; z-index: -1; transform: translate3d(calc(var(--px, 0) * 6px), calc(var(--py, 0) * 6px), 0); }
+.planet{ position: absolute; border-radius: 50%; box-shadow: 0 18px 50px #7aa2ff33, inset -12px -14px 30px #0000000f; animation: floatY 10s ease-in-out infinite alternate; will-change: transform; }
+.planet-blue{ width: 220px; height: 220px; left: -60px; top: 16%; background: radial-gradient(130px 130px at 55% 40%, #bfe6ff, transparent 70%), radial-gradient(220px 220px at 35% 60%, #8ecaff, #4fb6ff 60%, #79b6ff 100%); animation-duration: 12s; }
+.planet-purple{ width: 170px; height: 170px; right: -40px; bottom: 18%; background: radial-gradient(110px 110px at 60% 40%, #e8d9ff, transparent 70%), radial-gradient(170px 170px at 40% 60%, #c7a7ff, #a78bfa 60%, #8b5cf6 100%); animation-duration: 9s; animation-name: floatY, driftX; animation-timing-function: ease-in-out, linear; animation-iteration-count: infinite, infinite; animation-direction: alternate, normal; animation-duration: 9s, 60s; }
+.moon{ position: absolute; width: 120px; height: 120px; left: 62%; top: 8%; border-radius: 50%; background: radial-gradient(20px 20px at 30% 35%, #dde7f3, #cfd9e6 60%, transparent 70%), radial-gradient(10px 10px at 65% 60%, #d8e2ef, #c8d4e4 60%, transparent 70%), radial-gradient(8px 8px at 55% 25%, #d8e2ef, #c8d4e4 60%, transparent 70%), radial-gradient(120px 120px at 45% 45%, #eef4ff, #d9e5f6 75%, #c6d4e8 100%); box-shadow: 0 10px 30px #7aa2ff33, inset -10px -14px 28px #00000014; animation: floatY 11s ease-in-out infinite alternate; }
+.satellite{ position: absolute; width: 18px; height: 18px; border-radius: 50%; background: #94a3b8; top: 50%; left: 50%; transform-origin: -55px -55px; animation: orbit 16s linear infinite; box-shadow: 0 0 10px #93c5fd66; }
+.satellite::before, .satellite::after{ content: ""; position: absolute; top: 6px; width: 24px; height: 4px; background: #cbd5e1; box-shadow: 0 0 6px #93c5fd55; }
+.satellite::before{ left: -30px; } .satellite::after { left: 24px; }
+.comet{ position: absolute; top: -40px; left: -80px; width: 8px; height: 8px; border-radius: 50%; background: #ffffff; filter: drop-shadow(0 0 6px #ffffff); opacity: .0; }
+.comet::after{ content: ""; position: absolute; right: 8px; top: 3px; width: 140px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, #ffffff, rgba(255,255,255,0)); transform: rotate(10deg); filter: drop-shadow(0 0 6px #ffffff88); }
+.c1{ animation: comet-run-1 9s linear infinite; } .c2{ animation: comet-run-2 11s linear infinite 2s; } .c3{ animation: comet-run-3 13s linear infinite 5s; }
+@keyframes floatY{ from{ transform: translateY(0px); } to{ transform: translateY(10px); } }
+@keyframes driftX{ from{ transform: translateX(0); } to{ transform: translateX(-40px); } }
+@keyframes orbit{ from{ transform: rotate(0deg) translateX(0); } to{ transform: rotate(360deg) translateX(0); } }
+@keyframes comet-run-1{ 0%{ transform: translate(-10vw, -10vh); opacity: 0; } 5%{ opacity: 1; } 60%{ transform: translate(120vw, 40vh); opacity: .8; } 100%{ transform: translate(140vw, 60vh); opacity: 0; } }
+@keyframes comet-run-2{ 0%{ transform: translate(-5vw, 10vh); opacity: 0; } 10%{ opacity: 1; } 70%{ transform: translate(110vw, -10vh); opacity: .9; } 100%{ transform: translate(130vw, -20vh); opacity: 0; } }
+@keyframes comet-run-3{ 0%{ transform: translate(10vw, -10vh); opacity: 0; } 10%{ opacity: 1; } 70%{ transform: translate(130vw, 30vh); opacity: .9; } 100%{ transform: translate(150vw, 50vh); opacity: 0; } }
+@media (prefers-reduced-motion: reduce){ .planet, .moon, .satellite, .comet, .space-decor{ animation: none !important; } .space-decor{ transform: none !important; } }
